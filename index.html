@@ -1,50 +1,47 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Junelle's Hobbies</title>
     <link rel="stylesheet" href="css/style.css">
 </head>
-
 <body>
-    <main>
-        <h1 style="font-size: 7em;">Junelle's Hobbies Info Page</h1>
+    <main class="hobbies-page">
+        <header class="page-header">
+            <h1>Junelle's Hobbies Info Page</h1>
+        </header>
 
-        <h2>Favorite Hobby: Singing</h2>
-        <div>
-            <section class="songs">
-                <h3>Favorite Songs to Sing:</h3>
+        <div class="hobby-layout">
+            <section class="background" aria-labelledby="favorite-hobby">
+                <h2 id="favorite-hobby">Favorite Hobby: Singing</h2>
+                <p>I always admired my grandma, who had a wonderful voice, and I always strived to be as good of a singer as her.</p>
+            </section>
+
+            <section class="songs" aria-labelledby="favorite-songs">
+                <h2 id="favorite-songs">Favorite Songs to Sing</h2>
                 <ul>
-
-                    <li>"Underneath It all" by No Doubt</li>
-                    <p id="noddoubtpreview">Preview of "Underneath It all"</p>
-
-                    <li>"Diamonds" by Rihanna</li>
-                    <p id="rihannapreview">Preview of "Diamonds"</p>
-
-
-                    <li>"Under the Bridge" by Red Hot Chili Peppers</li>
-                    <p id="redhotchilipepperspreview">Preview of "Under the Bridge"</p>
+                    <li>
+                        <p><cite>“Underneath It All”</cite> by No Doubt</p>
+                        <p class="song-preview" id="noddoubtpreview">Preview of “Underneath It All”</p>
+                    </li>
+                    <li>
+                        <p><cite>“Diamonds”</cite> by Rihanna</p>
+                        <p class="song-preview" id="rihannapreview">Preview of “Diamonds”</p>
+                    </li>
+                    <li>
+                        <p><cite>“Under the Bridge”</cite> by Red Hot Chili Peppers</p>
+                        <p class="song-preview" id="redhotchilipepperspreview">Preview of “Under the Bridge”</p>
+                    </li>
                 </ul>
             </section>
+
+            <img class="singer-photo" src="singer.jpg" alt="Singer singing on stage" width="300" height="500">
         </div>
 
-        <div>
-            <section class="background">
-                <p>I always admired my grandma, who had a wonderful voice, and I always strived to be as good of a
-                    singer as
-                    her.</p>
-            </section>
-        </div>
-
-
-        <img src="singer.jpg" alt="Singer singing on stage" width="300" height="500">
-        <footer>
+        <footer class="page-footer">
             <p>Junelle's Hobbies Info Page &copy; 2024</p>
         </footer>
     </main>
 </body>
-
 </html>

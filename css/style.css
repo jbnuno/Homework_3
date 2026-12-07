@@ -29,7 +29,11 @@ p {
 
 h1,
 h2 {
-    font-family: Georgia, serif;
+
+    font-family: "Space Grotesk", sans-serif;
+    font-optical-sizing: auto;
+    font-weight: 300;
+    font-style: normal;
     line-height: 1.15;
     overflow-wrap: anywhere;
 }
@@ -95,7 +99,7 @@ h2 {
     padding-block: 0.85rem;
 }
 
-.songs li + li {
+.songs li+li {
     border-top: 1px solid var(--line);
 }
 
@@ -138,26 +142,38 @@ h2 {
     overflow-wrap: anywhere;
 }
 
-/* Tablet: the story spans both columns, above the songs and photo. */
-@media (min-width: 40rem) {
-    .hobbies-page {
-        padding: 1.5rem;
-    }
+/* Mobile: the story spans both columns, above the songs and photo. */
+@media (min-width: 320px) and (max-width: 767px) {}
 
-    .hobby-layout {
-        grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
-        gap: 1.25rem;
-        margin-block: 1.25rem;
-    }
-
-    .background {
-        grid-column: 1 / -1;
-    }
+.hobbies-page {
+    background-color: lightgreen;
+    padding: 1.5rem
 }
 
-/* Desktop: the story, songs, and photo sit side by side. */
-@media (min-width: 65rem) {
+h1 {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 2px;
+
+}
+
+.hobby-layout {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 1rem;
+    margin-block: 1rem;
+}
+
+.background {
+    grid-column: 1 / -1;
+}
+
+
+/* Mobile: the story, songs, and photo sit side by side. */
+@media (min-width: 768px) and (max-width: 1199px) {
     .hobbies-page {
+        background-color: lightblue;
+        border-radius: 1.25rem;
         padding: 2rem;
     }
 
@@ -168,6 +184,21 @@ h2 {
     }
 
     .background {
+        border-top: 10px solid var(--purple);
         grid-column: auto;
     }
 }
+
+
+/* Desktop: the story, songs, and photo sit side by side. */
+@media (min-width: 1200px) {
+    .hobbies-page {
+        background-color: #775e90;
+        margin: 0ch padding: 1px 2rem;
+
+    }
+
+    .hobby-layout {
+        display: flex;
+        flex-direction: row;
+    }

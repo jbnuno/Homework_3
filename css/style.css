@@ -30,10 +30,9 @@ p {
 h1,
 h2 {
 
-    font-family: "Space Grotesk", sans-serif;
+    font-family: "Space Grotesk" -serif;
     font-optical-sizing: auto;
-    font-weight: 300;
-    font-style: normal;
+    font-weight: 500 font-style: italic;
     line-height: 1.15;
     overflow-wrap: anywhere;
 }
@@ -169,7 +168,7 @@ h1 {
 }
 
 
-/* Mobile: the story, songs, and photo sit side by side. */
+/* Mobile: the story, songs, and photo sit side by side but backgound-color changes*/
 @media (min-width: 768px) and (max-width: 1199px) {
     .hobbies-page {
         background-color: lightblue;
@@ -187,18 +186,16 @@ h1 {
         border-top: 10px solid var(--purple);
         grid-column: auto;
     }
-}
 
+    /* Desktop: the story, songs, and photo sit side by side. */
+    @media (min-width: 1200px) {
+        .hobbies-page {
+            background-color: #775e90;
+            margin: 0ch padding: 1px 2rem;
 
-/* Desktop: the story, songs, and photo sit side by side. */
-@media (min-width: 1200px) {
-    .hobbies-page {
-        background-color: #775e90;
-        margin: 0ch padding: 1px 2rem;
+        }
 
-    }
-
-    .hobby-layout {
-        display: flex;
-        flex-direction: row;
-    }
+        .hobby-layout {
+            display: flex;
+            flex-direction: row;
+        }

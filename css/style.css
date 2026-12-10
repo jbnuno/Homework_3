@@ -30,9 +30,153 @@ p {
 h1,
 h2 {
 
+    font-family: "Space Grotesk", serif;
+    font-optical-sizing: auto;
+    font-weight: 500;
+    font-style: italic;
+    line-height: 1.15;
+    overflow-wrap: anywhere;
+}
+
+.hobbies-page {
+    width: min(100%, 74rem);
+    margin-inline: auto;
+    padding: 1rem;
+}
+
+.page-header {
+    padding: clamp(1.4rem, 5vw, 3.5rem);
+    border-radius: 1.25rem;
+    background: linear-gradient(125deg, var(--plum), #512578);
+    color: #fff;
+}
+
+.page-header h1 {
+    max-inline-size: 22ch;
+    font-size: clamp(2rem, 5.6vw, 4.5rem);
+    text-wrap: balance;
+}
+
+/* Base .hobby-layout styles */
+.hobby-layout {
+    gap: 1rem;
+    align-items: start;
+    margin-block: 1rem;
+}
+
+.background,
+.songs {
+    min-inline-size: 0;
+    padding: clamp(1.1rem, 3vw, 1.65rem);
+    border: 1px solid var(--line);
+    border-radius: 1rem;
+    background: var(--surface);
+    overflow-wrap: anywhere;
+}
+
+.background {
+    border-top: 0.3rem solid var(--purple);
+}
+
+.background p {
+    max-inline-size: 55ch;
+    margin-top: 0.75rem;
+    color: var(--muted);
+}
+
+.hobby-layout h2 {
+    color: var(--plum);
+    font-size: clamp(1.4rem, 2.6vw, 2rem);
+}
+
+.songs ul {
+    margin: 0.45rem 0 0;
+    padding-inline-start: 1.25rem;
+}
+
+.songs li {
+    padding-block: 0.85rem;
+}
+
+.songs li+li {
+    border-top: 1px solid var(--line);
+}
+
+.songs li:last-child {
+    padding-block-end: 0;
+}
+
+.songs li::marker {
+    color: var(--purple);
+}
+
+.song-preview {
+    display: inline-block;
+    max-inline-size: 100%;
+    margin-top: 0.35rem;
+    padding: 0.2rem 0.55rem;
+    border-radius: 0.35rem;
+    background: var(--gold);
+    font-size: 0.875rem;
+}
+
+.singer-photo {
+    display: block;
+    inline-size: 100%;
+    max-inline-size: 23rem;
+    block-size: auto;
+    aspect-ratio: 3 / 5;
+    justify-self: center;
+    border: 1px solid var(--line);
+    border-radius: 1rem;
+    background: var(--surface);
+    object-fit: cover;
+}
+
+.page-footer {
+    padding-block: 1rem 0.35rem;
+    border-top: 1px solid var(--line);
+    color: var(--muted);
+    font-size: 0.9rem;
+    overflow-wrap: anywhere;
+}
+
+:root {
+    color-scheme: light;
+    --page: #f5edfc;
+    --surface: #fff;
+    --ink: #241731;
+    --muted: #594865;
+    --purple: #6633a2;
+    --plum: #32174d;
+    --line: #e4d7ef;
+    --gold: #fff2b3;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: var(--page);
+    color: var(--ink);
+    font: 1rem/1.6 system-ui, sans-serif;
+}
+
+h1,
+h2,
+p {
+    margin: 0;
+}
+
+h1,
+h2 {
+
     font-family: "Space Grotesk" -serif;
     font-optical-sizing: auto;
-    font-weight: 500 font-style: italic;
+    font-weight: 500;
+    font-style: italic;
     line-height: 1.15;
     overflow-wrap: anywhere;
 }
@@ -141,25 +285,28 @@ h2 {
     overflow-wrap: anywhere;
 }
 
-/* Mobile: the story spans both columns, above the songs and photo. */
+/* Mobile: the story spans in columns, one on top of the other, and the background-color changes */
 @media (min-width: 320px) and (max-width: 767px) {}
 
 .hobbies-page {
     background-color: lightgreen;
-    padding: 1.5rem
+    padding: 1.5rem;
 }
 
 h1 {
     display: flex;
     align-items: center;
     justify-content: center;
+    margin: 0;
     padding: 2px;
 
 }
 
 .hobby-layout {
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
     gap: 1rem;
+    align-items: start;
     margin-block: 1rem;
 }
 
@@ -167,35 +314,56 @@ h1 {
     grid-column: 1 / -1;
 }
 
-
-/* Mobile: the story, songs, and photo sit side by side but backgound-color changes*/
+/* Tablet: the story, songs, and photo sit side by side but backgound-color changes*/
 @media (min-width: 768px) and (max-width: 1199px) {
     .hobbies-page {
+        display: grid;
+        grid-template-rows: 1fr;
+        margin: 0;
+        padding: 1.5rem 2rem;
         background-color: lightblue;
-        border-radius: 1.25rem;
-        padding: 2rem;
+        border-color: var(--purple);
+
     }
 
+    h1 {
+        align-items: center;
+        justify-content: center;
+        margin: 0;
+        padding: 2px;
+    }
+
+    /* Tablet override for .hobby-layout */
     .hobby-layout {
-        grid-template-columns: minmax(0, 4fr) minmax(0, 6fr) minmax(0, 4fr);
-        gap: 1.5rem;
+        display: grid;
+        grid-template-columns: repeat(2, minmax(4rem, 1fr));
+        justify-content: start;
+        gap: 1rem;
+        align-items: start;
         margin-block: 1.5rem;
     }
 
     .background {
-        border-top: 10px solid var(--purple);
-        grid-column: auto;
+        border-top: 0.3rem solid var(--purple);
     }
+}
 
-    /* Desktop: the story, songs, and photo sit side by side. */
-    @media (min-width: 1200px) {
-        .hobbies-page {
-            background-color: #775e90;
-            margin: 0ch padding: 1px 2rem;
+/* Desktop: the story, songs, and photo sit side by side. */
+@media (min-width: 1200px) {
+    .hobbies-page {
 
-        }
+        background-color: #775e90;
+        margin: ;
+        padding: 1.5rem 2rem;
+    }
+}
 
-        .hobby-layout {
-            display: flex;
-            flex-direction: row;
-        }
+.hobby-layout {
+    display: flex;
+    justify-content: space-evenly;
+    gap: 1rem;
+    align-items: start;
+    margin-block: 3rem;
+    padding: 1rem;
+    background-color: lightgreen
+}

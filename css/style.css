@@ -346,16 +346,13 @@ h1 {
     .background {
         border-top: 0.3rem solid var(--purple);
     }
-}
+
 
 /* Desktop: the story, songs, and photo sit side by side. */
 @media (min-width: 1200px) {
     .hobbies-page {
-
-        background-color: #775e90;
-        margin: ;
+        margin: 0 auto;
         padding: 1.5rem 2rem;
-    }
 }
 
 .hobby-layout {
@@ -365,5 +362,5 @@ h1 {
     align-items: start;
     margin-block: 3rem;
     padding: 1rem;
-    background-color: lightgreen
+    background-color: lightgreen;
 }

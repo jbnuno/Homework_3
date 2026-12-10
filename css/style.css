@@ -348,19 +348,21 @@ h1 {
     }
 
 
-/* Desktop: the story, songs, and photo sit side by side. */
-@media (min-width: 1200px) {
+    /* Desktop: the story, songs, and photo sit side by side. */
+    @media (min-width: 1200px) {}
+
     .hobbies-page {
         margin: 0 auto;
         padding: 1.5rem 2rem;
-}
+    }
 
-.hobby-layout {
-    display: flex;
-    justify-content: space-evenly;
-    gap: 1rem;
-    align-items: start;
-    margin-block: 3rem;
-    padding: 1rem;
-    background-color: lightgreen;
-}
+    .hobby-layout {
+        display: flex;
+        flex-direction: row;
+        justify-content: space-evenly;
+        gap: 1rem;
+        align-items: start;
+        margin-block: 3rem;
+        padding: 1rem;
+        background-color: lightgreen;
+    }

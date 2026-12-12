@@ -173,7 +173,7 @@ p {
 h1,
 h2 {
 
-    font-family: "Space Grotesk" -serif;
+    font-family: "Space Grotesk", serif;
     font-optical-sizing: auto;
     font-weight: 500;
     font-style: italic;
@@ -285,56 +285,30 @@ h2 {
     overflow-wrap: anywhere;
 }
 
-/* Mobile: the story spans in columns, one on top of the other, and the background-color changes */
-@media (min-width: 320px) and (max-width: 767px) {}
+/* Mobile: stack the story, songs, and photo in one column. */
+@media (min-width: 320px) and (max-width: 767px) {
+    .hobbies-page {
+        background-color: var(--page);
+        padding: 1.5rem;
+    }
 
-.hobbies-page {
-    background-color: lightgreen;
-    padding: 1.5rem;
+    .hobby-layout {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        gap: 1rem;
+        align-items: start;
+        margin-block: 1rem;
+    }
 }
 
-h1 {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    margin: 0;
-    padding: 2px;
-
-}
-
-.hobby-layout {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr);
-    gap: 1rem;
-    align-items: start;
-    margin-block: 1rem;
-}
-
-.background {
-    grid-column: 1 / -1;
-}
-
-/* Tablet: the story, songs, and photo sit side by side but backgound-color changes*/
+/* Tablet: place the cards in two columns. */
 @media (min-width: 768px) and (max-width: 1199px) {
     .hobbies-page {
-        display: grid;
-        grid-template-rows: 1fr;
-        margin: 0;
+        margin: 0 auto;
         padding: 1.5rem 2rem;
-        background-color: lightblue;
-        border-color: var(--purple);
-
+        background-color: #e8d8f7;
     }
 
-    h1 {
-        align-items: center;
-        justify-content: center;
-        margin: 0;
-        padding: 2px;
-    }
-
-    /* Tablet override for .hobby-layout */
     .hobby-layout {
         display: grid;
         grid-template-columns: repeat(2, minmax(4rem, 1fr));
@@ -343,27 +317,22 @@ h1 {
         align-items: start;
         margin-block: 1.5rem;
     }
+}
 
-    .background {
-        border-top: 0.3rem solid var(--purple);
-    }
-
-
-    /* Desktop: the story, songs, and photo sit side by side. */
-    @media (min-width: 1200px) {}
-
+/* Desktop: place the cards in three columns side by side. */
+@media (min-width: 1200px) {
     .hobbies-page {
-        margin: 0 auto;
-        padding: 1.5rem 2rem;
-    }
-
-    .hobby-layout {
-        display: flex;
-        flex-direction: row;
-        justify-content: space-evenly;
-        gap: 1rem;
-        align-items: start;
-        margin-block: 3rem;
+        margin: 3rem auto;
         padding: 1rem;
         background-color: lightgreen;
     }
+
+    .hobby-layout {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(4rem, 1fr));
+        justify-content: start;
+        gap: 1rem;
+        align-items: start;
+        margin-block: 1.5rem;
+    }
+}
